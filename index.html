@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Nanna ❤️</title>
+
+<style>
+body{
+ margin:0;
+ font-family:Segoe UI, sans-serif;
+ text-align:center;
+ background:linear-gradient(135deg,#ff5f8f,#ff9ab0);
+ color:white;
+ overflow:hidden;
+}
+
+.wrap{margin-top:100px;padding:20px}
+
+button{
+ padding:14px 24px;
+ font-size:18px;
+ border:none;
+ border-radius:30px;
+ background:white;
+ color:#ff2e88;
+ cursor:pointer;
+ margin-top:20px;
+}
+
+.step{
+ display:none;
+ font-size:22px;
+ max-width:750px;
+ margin:auto;
+ animation:fade 0.6s ease;
+}
+
+@keyframes fade{
+ from{opacity:0; transform:translateY(20px);}
+ to{opacity:1; transform:translateY(0);}
+}
+
+input{
+ padding:12px;
+ border-radius:12px;
+ border:none;
+ font-size:16px;
+}
+
+.heart{
+ position:fixed;
+ top:-10px;
+ animation:fall linear forwards;
+}
+
+@keyframes fall{
+ to{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<h1>🎉 Happy Birthday Nanna 🎉</h1>
+
+<!-- STEP 1 -->
+<div id="s1" class="step" style="display:block">
+Before you continue…  
+Remember — you are loved more than you think 😌
+<br>
+<button onclick="next(2)">Start Journey ❤️</button>
+</div>
+
+<!-- STEP 2 -->
+<div id="s2" class="step">
+Small truth first —  
+You are my favorite notification. 📱💘
+<br>
+<button onclick="next(3)">Next</button>
+</div>
+
+<!-- STEP 3 PASSWORD -->
+<div id="s3" class="step">
+Enter the word I call you most 🔐
+<br>
+<input id="pwd">
+<br>
+<button onclick="checkPwd()">Unlock</button>
+<p id="msg"></p>
+</div>
+
+<!-- STEP 4 TAP GAME -->
+<div id="s4" class="step">
+Tap button 6 times to prove you deserve cake 🎂
+<br>
+<button onclick="tap()">Tap Tap</button>
+<p id="tapText"></p>
+</div>
+
+<!-- STEP 5 — YOUR CUSTOM MESSAGE -->
+<div id="s5" class="step">
+💌 Special Message 💌  
+Happy Birthday Nanna ❤️  
+Nannu koncham ignore cheyakunda love chesthe chalu…  
+lekpothe naa over-drama start avutundi 😌
+<br>
+<button onclick="next(6)">Continue</button>
+</div>
+
+<!-- STEP 6 -->
+<div id="s6" class="step">
+Even when we fight —  
+I never stop choosing you. Ever. 🫶
+<br>
+<button onclick="next(7)">Final Surprise</button>
+</div>
+
+<!-- STEP 7 FINAL -->
+<div id="s7" class="step">
+💖 FINAL MESSAGE 💖  
+Happy Birthday Nanna.  
+Stay with me. Grow with me.  
+Grow old with me.  
+
+Forever yours. ❤️
+<br><br>
+<button onclick="rain()">Make Love Rain</button>
+</div>
+
+</div>
+
+<script>
+function next(n){
+ document.querySelectorAll(".step").forEach(x=>x.style.display="none");
+ document.getElementById("s"+n).style.display="block";
+ hearts(10);
+}
+
+/* change password here if you want */
+function checkPwd(){
+ let v=pwd.value.toLowerCase();
+ if(v==="nanna") next(4);
+ else msg.innerText="Wrong 😜 try again";
+}
+
+let c=0;
+function tap(){
+ c++;
+ tapText.innerText="Taps: "+c;
+ if(c>=6) next(5);
+}
+
+function hearts(n){for(let i=0;i<n;i++) make();}
+function rain(){setInterval(make,180);}
+function make(){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(Math.random()*20+16)+"px";
+ h.style.animationDuration=(Math.random()*3+2)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),5000);
+}
+</script>
+
+</body>
+</html>
